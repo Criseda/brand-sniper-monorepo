@@ -495,20 +495,31 @@ Use an authenticated reverse proxy, VPN, or SSH tunnel when an administrative UI
 
 - **Prometheus** — `http://localhost:9090` — scrapes backend, listener, Redis exporter and Postgres exporter metrics
 - **Grafana** — `http://localhost:3000` — pre-built dashboards (using credentials in `.env`)
+- **MLflow** — `http://localhost:5000` — model registry, CFO audit traces
+- **Prefect** — `http://localhost:4200` — pipeline runs and task logs
+
+Grafana has three dashboards, and each lists the others under Other dashboards.
 
 Grafana opens on the Overview. It tells me in one screen whether everything is up and working: services, feeds,
 firing alerts, batches waiting or dead lettered, the oldest baseline and the time until the database is full,
 then one row per venue with its tick rate, flagged, approved and paper traded anomalies, DRE p95, reconnects and
-baseline age. Each venue keeps the same color on every chart. Clicking a venue opens the Venue page, which shows
-one venue at a time: what happened to its ticks, every DRE decision with its reason, latency, batches to the
-backend, queues, the feed and its recording filter, DMarket polling and student shadow scoring. The Live
-Dashboard, under Other dashboards, still holds the database detail.
-- **MLflow** — `http://localhost:5000` — model registry, CFO audit traces
-- **Prefect** — `http://localhost:4200` — pipeline runs and task logs
+baseline age. Each venue keeps the same color on every chart.
+
+Clicking a venue opens the Venue page, which shows one venue at a time: what happened to its ticks, every DRE
+decision with its reason, latency, batches to the backend, queues, the feed and its recording filter, DMarket
+polling and student shadow scoring.
+
+Clicking the services or database tile opens the Database and Infrastructure page: PostgreSQL storage and
+activity, the edge Redis, the state of each service Prometheus scrapes and backend errors by route.
+
+The dashboards live as JSON in `config/grafana/dashboards`, and Grafana reloads a changed file within about
+10 seconds. They are provisioned, so an edit made in the Grafana UI cannot be saved; I change the JSON instead.
+Removing a file does not remove its dashboard, because `dashboard.yml` sets `disableDeletion`, so after
+removing one I delete it once with `DELETE /api/dashboards/uid/<uid>`.
 
 ### Database monitoring
 
-The Postgres exporter feeds the Database row of the Grafana dashboard: storage used against the plan,
+The Postgres exporter feeds the Database and Infrastructure page in Grafana: storage used against the plan,
 growth per day and time until full, the largest and fastest growing tables, connections, cache hit ratio,
 transactions, the longest open transaction, deadlocks and dead rows. It works with any PostgreSQL the apps
 use. It connects with `DATABASE_URL` and drops the `+asyncpg` driver suffix, so moving the database to

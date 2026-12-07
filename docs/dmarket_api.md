@@ -293,7 +293,7 @@ seconds to read back on 2026-10-25.
 `listener_dmarket_newest_listing_age_seconds` is the health metric of polling: it stays under about 20 seconds
 while polls succeed and grows while they fail. `listener_dmarket_catch_up_seconds` is the creation time still
 to read back through, `listener_dmarket_requests_total{poll, outcome}` counts pages by live poll or catching up,
-and `listener_dmarket_rate_limited_total` counts 429s. The Grafana dashboard shows them in the Live Feeds row.
+and `listener_dmarket_rate_limited_total` counts 429s. The Grafana Venue page shows them under DMarket polling.
 
 ## Baselines
 

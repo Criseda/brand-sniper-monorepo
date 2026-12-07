@@ -110,6 +110,12 @@
         "wideLayout": true,
         "showPercentChange": false
       },
+      "links": [
+        {
+          "title": "Open the database and infrastructure page",
+          "url": "/d/brand-sniper-database?${__url_time_range}"
+        }
+      ],
       "id": 1
     },
     {
@@ -445,6 +451,12 @@
         "wideLayout": true,
         "showPercentChange": false
       },
+      "links": [
+        {
+          "title": "Open the database and infrastructure page",
+          "url": "/d/brand-sniper-database?${__url_time_range}"
+        }
+      ],
       "id": 6
     },
     {
