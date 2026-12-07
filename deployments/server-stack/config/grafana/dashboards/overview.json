@@ -450,7 +450,7 @@
     {
       "type": "table",
       "title": "Venues",
-      "description": "One row per listener. Ticks / min is the rate over the last 30 minutes; Flagged, Approved, Paper trades and Reconnects count the selected range. Flagged anomalies go to the DRE, which approves or rejects them; approvals become paper trades. Waxpeer is scored against the Skinport baselines, so its baseline age follows Skinport's.",
+      "description": "One row per listener; click a venue to open its page. Ticks / min is the rate over the last 30 minutes; Flagged, Approved, Paper trades and Reconnects count the selected range. Flagged anomalies go to the DRE, which approves or rejects them; approvals become paper trades. Waxpeer is scored against the Skinport baselines, so its baseline age follows Skinport's.",
       "gridPos": {
         "h": 7,
         "w": 16,
@@ -727,6 +727,15 @@
               {
                 "id": "custom.width",
                 "value": 95
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open the ${__value.text} page",
+                    "url": "/d/brand-sniper-venue?var-venue=${__value.raw}&${__url_time_range}"
+                  }
+                ]
               }
             ]
           },

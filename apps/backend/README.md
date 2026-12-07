@@ -43,4 +43,4 @@ uv run python main.py
 ### 3. View the Dashboards
 - **FastAPI Swagger Docs**: `http://localhost:8080/docs`
 - **Prometheus Metrics Scrape Endpoint**: `http://localhost:8080/metrics`
-- **Grafana**: `http://localhost:3000` opens on the [Overview](../deployments/server-stack/config/grafana/dashboards/overview.json); the [Live Dashboard](../deployments/server-stack/config/grafana/dashboards/sniper_dashboard.json) holds the detail per pipeline stage and the database.
+- **Grafana**: `http://localhost:3000` opens on the [Overview](../deployments/server-stack/config/grafana/dashboards/overview.json), with a [Venue](../deployments/server-stack/config/grafana/dashboards/venue.json) page per venue; the [Live Dashboard](../deployments/server-stack/config/grafana/dashboards/sniper_dashboard.json) holds the detail per pipeline stage and the database.

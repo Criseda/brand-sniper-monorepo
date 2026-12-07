@@ -499,8 +499,10 @@ Use an authenticated reverse proxy, VPN, or SSH tunnel when an administrative UI
 Grafana opens on the Overview. It tells me in one screen whether everything is up and working: services, feeds,
 firing alerts, batches waiting or dead lettered, the oldest baseline and the time until the database is full,
 then one row per venue with its tick rate, flagged, approved and paper traded anomalies, DRE p95, reconnects and
-baseline age. Each venue keeps the same color on every chart. The Live Dashboard, under Other dashboards, holds
-the detail.
+baseline age. Each venue keeps the same color on every chart. Clicking a venue opens the Venue page, which shows
+one venue at a time: what happened to its ticks, every DRE decision with its reason, latency, batches to the
+backend, queues, the feed and its recording filter, DMarket polling and student shadow scoring. The Live
+Dashboard, under Other dashboards, still holds the database detail.
 - **MLflow** — `http://localhost:5000` — model registry, CFO audit traces
 - **Prefect** — `http://localhost:4200` — pipeline runs and task logs
 
