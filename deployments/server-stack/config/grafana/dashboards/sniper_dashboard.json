@@ -6,7 +6,10 @@
   "time": { "from": "now-1h", "to": "now" },
   "refresh": "10s",
   "schemaVersion": 38,
-  "tags": ["sniper", "csgo", "market"],
+  "tags": ["brand-sniper", "sniper", "csgo", "market"],
+  "links": [
+    { "title": "Other dashboards", "type": "dashboards", "tags": ["brand-sniper"], "asDropdown": true, "keepTime": true }
+  ],
   "templating": {
     "list": [
       {

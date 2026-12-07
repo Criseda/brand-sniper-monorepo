@@ -495,6 +495,12 @@ Use an authenticated reverse proxy, VPN, or SSH tunnel when an administrative UI
 
 - **Prometheus** — `http://localhost:9090` — scrapes backend, listener, Redis exporter and Postgres exporter metrics
 - **Grafana** — `http://localhost:3000` — pre-built dashboards (using credentials in `.env`)
+
+Grafana opens on the Overview. It tells me in one screen whether everything is up and working: services, feeds,
+firing alerts, batches waiting or dead lettered, the oldest baseline and the time until the database is full,
+then one row per venue with its tick rate, flagged, approved and paper traded anomalies, DRE p95, reconnects and
+baseline age. Each venue keeps the same color on every chart. The Live Dashboard, under Other dashboards, holds
+the detail.
 - **MLflow** — `http://localhost:5000` — model registry, CFO audit traces
 - **Prefect** — `http://localhost:4200` — pipeline runs and task logs
 

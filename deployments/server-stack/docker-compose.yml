@@ -127,6 +127,8 @@ services:
     container_name: sniper_grafana
     env_file:
       - ../../.env
+    environment:
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/provisioning/dashboards/overview.json
     ports:
       - "127.0.0.1:3000:3000"
     volumes:
